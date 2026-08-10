@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Muhammad Zaryab Khan - AI Programmer & Web Developer Portfolio"/>
+    <meta name="keywords" content="AI Programmer, Web Developer, Python, JavaScript, Machine Learning, Portfolio"/>
+    <meta name="author" content="Muhammad Zaryab Khan"/>
+    <meta property="og:title" content="Muhammad Zaryab Khan | AI Programmer"/>
+    <meta property="og:description" content="AI Programmer & Web Developer Portfolio"/>
+    <meta property="og:url" content="https://zaryaabkhaan.github.io"/>
+    <meta name="robots" content="index, follow"/>
+    <title>Muhammad Zaryab Khan | AI Programmer & Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="theme-midnight">
+
+<!-- Loading Screen -->
+<div id="loadingScreen">
+    <div class="loader-ring"></div>
+    <p class="loader-label">Loading Portfolio…</p>
+</div>
+
+<!-- Background Orbs -->
+<div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+</div>
+
+<!-- Scroll To Top -->
+<button id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- Theme Picker -->
+<div class="theme-picker" id="themePicker" aria-label="Theme selector">
+    <button class="tp-toggle" id="tpToggle" aria-label="Toggle themes"><i class="fas fa-palette"></i></button>
+    <div class="tp-dots" id="tpDots">
+        <span class="tp-dot active" data-theme="midnight" style="background:linear-gradient(135deg,#667eea,#764ba2)" title="Midnight"><span class="tp-tip">Midnight</span></span>
+        <span class="tp-dot" data-theme="ocean"    style="background:linear-gradient(135deg,#0072ff,#00c6ff)" title="Ocean"><span class="tp-tip">Ocean</span></span>
+        <span class="tp-dot" data-theme="sunset"   style="background:linear-gradient(135deg,#f7971e,#ffd200)" title="Sunset"><span class="tp-tip">Sunset</span></span>
+        <span class="tp-dot" data-theme="forest"   style="background:linear-gradient(135deg,#134e5e,#71b280)" title="Forest"><span class="tp-tip">Forest</span></span>
+        <span class="tp-dot" data-theme="rose"     style="background:linear-gradient(135deg,#f093fb,#f5576c)" title="Rose"><span class="tp-tip">Rose</span></span>
+        <span class="tp-dot" data-theme="cyber"    style="background:linear-gradient(135deg,#ff00ff,#00ffff)" title="Cyber"><span class="tp-tip">Cyber</span></span>
+        <span class="tp-dot" data-theme="royal"    style="background:linear-gradient(135deg,#ffd700,#ff6b00)" title="Royal"><span class="tp-tip">Royal</span></span>
+        <span class="tp-dot" data-theme="emerald"  style="background:linear-gradient(135deg,#00b894,#00cec9)" title="Emerald"><span class="tp-tip">Emerald</span></span>
+    </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+        <span class="modal-icon" id="modalIcon">🏆</span>
+        <h2 id="modalTitle">Certificate</h2>
+        <p id="modalIssuer" class="modal-sub"></p>
+        <p id="modalDate" class="modal-date"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+        <span class="modal-badge"><i class="fas fa-check-circle"></i> Verified Certificate</span>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+        <a href="#home" class="logo">ZK<span class="accent">.</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about"        class="nav-link">About</a></li>
+            <li><a href="#skills"       class="nav-link">Skills</a></li>
+            <li><a href="#projects"     class="nav-link">Projects</a></li>
+            <li><a href="#certificates" class="nav-link">Certificates</a></li>
+            <li><a href="#contact"      class="nav-link nav-cta">Hire Me</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-inner">
+        <div class="hero-text reveal">
+            <p class="hero-greeting"><span class="wave">👋</span> Hello, I'm</p>
+            <h1 class="hero-name">Muhammad<br><span class="gradient-text">Zaryab Khan</span></h1>
+            <p class="hero-typed">I build <span id="typedText" class="typed-word"></span><span class="cursor-blink">|</span></p>
+            <p class="hero-bio">AI Programmer &amp; Web Developer passionate about building intelligent solutions and amazing digital experiences.</p>
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-brain"></i> AI / ML</span>
+                <span class="badge"><i class="fas fa-code"></i> Web Dev</span>
+                <span class="badge"><i class="fab fa-python"></i> Python</span>
+                <span class="badge"><i class="fas fa-graduation-cap"></i> Student</span>
+            </div>
+            <div class="hero-actions">
+                <a href="#projects"                    class="btn btn-primary"><i class="fas fa-eye"></i> View My Work</a>
+                <a href="#contact"                     class="btn btn-outline"><i class="fas fa-paper-plane"></i> Let's Talk</a>
+                <a href="https://wa.me/923469629308" target="_blank" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <button onclick="downloadResume()"     class="btn btn-gold"><i class="fas fa-download"></i> Resume</button>
+            </div>
+        </div>
+        <div class="hero-visual reveal-delay">
+            <div class="avatar-ring">
+                <div class="avatar-inner gradient-bg">
+                    <img src="ChatGPT Image Aug 10, 2026, 10_33_47 AM.png" alt="Muhammad Zaryab Khan" class="avatar-photo" onerror="this.style.display='none'" />
+                    <span class="avatar-initials">ZK</span>
+                </div>
+                <div class="orbit orbit1"></div>
+                <div class="orbit orbit2"></div>
+                <div class="floating-chip chip1"><i class="fab fa-python"></i> Python</div>
+                <div class="floating-chip chip2"><i class="fas fa-brain"></i> AI</div>
+                <div class="floating-chip chip3"><i class="fab fa-js"></i> JS</div>
+            </div>
+        </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down">
+        <i class="fas fa-chevron-down"></i>
+    </a>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">Who I Am</p>
+            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            <p class="section-sub">Passionate about AI, Code, and Building the Future</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-left reveal">
+                <p>I'm <strong>Muhammad Zaryab Khan</strong>, an aspiring <strong>AI Programmer</strong> and <strong>Web Developer</strong> with a deep passion for artificial intelligence and machine learning. I love building intelligent systems that solve real-world problems.</p>
+                <p>Currently exploring the intersection of <strong>AI</strong> and <strong>Web Development</strong> — creating applications that are not just functional but also intelligent and user-friendly.</p>
+                <p>I believe in <strong>continuous learning</strong>. Every day is a new opportunity to grow, code, and build something remarkable. 🚀</p>
+
+                <div class="about-goals">
+                    <div class="goal-col">
+                        <h4><i class="fas fa-bullseye"></i> Looking For</h4>
+                        <ul>
+                            <li>AI / ML Engineering</li>
+                            <li>Full-Stack Web Dev</li>
+                            <li>Open Source</li>
+                            <li>Data Science</li>
+                        </ul>
+                    </div>
+                    <div class="goal-col">
+                        <h4><i class="fas fa-book-open"></i> Learning Now</h4>
+                        <ul>
+                            <li>Deep Learning (TF)</li>
+                            <li>React.js &amp; Next.js</li>
+                            <li>Cloud (AWS)</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-primary" style="margin-top:24px; display:inline-flex;">
+                    <i class="fas fa-handshake"></i> Work With Me
+                </a>
+            </div>
+            <div class="about-right reveal-delay">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-num" data-target="10">0</span><span class="stat-num">+</span>
+                        <p>Projects Built</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num" data-target="8">0</span><span class="stat-num">+</span>
+                        <p>Technologies</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num" data-target="6">0</span><span class="stat-num">+</span>
+                        <p>Certificates</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-num">100</span><span class="stat-num">%</span>
+                        <p>Passion Driven</p>
+                    </div>
+                </div>
+                <div class="availability-card">
+                    <span class="avail-dot"></span>
+                    <div>
+                        <strong>Available for opportunities</strong>
+                        <p>Open to freelance, internships &amp; full-time roles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">What I Know</p>
+            <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+            <p class="section-sub">Technologies I work with and love</p>
+        </div>
+        <div class="skills-categories reveal">
+            <!-- Languages -->
+            <div class="skill-group">
+                <h3 class="skill-group-title"><i class="fas fa-terminal"></i> Languages</h3>
+                <div class="skills-row">
+                    <div class="skill-pill">
+                        <span class="skill-icon">🐍</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>Python</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <span class="skill-icon">☕</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>Java</span><span>70%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:70%"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <span class="skill-icon">⚡</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>JavaScript</span><span>75%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:75%"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <span class="skill-icon">🗄️</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>SQL</span><span>65%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:65%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Web -->
+            <div class="skill-group">
+                <h3 class="skill-group-title"><i class="fas fa-globe"></i> Web & Design</h3>
+                <div class="skills-row">
+                    <div class="skill-pill">
+                        <span class="skill-icon">🌐</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>HTML &amp; CSS</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <span class="skill-icon">🎨</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>UI / UX Design</span><span>60%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:60%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- AI & Tools -->
+            <div class="skill-group">
+                <h3 class="skill-group-title"><i class="fas fa-robot"></i> AI & Tools</h3>
+                <div class="skills-row">
+                    <div class="skill-pill">
+                        <span class="skill-icon">🧠</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>AI / Machine Learning</span><span>60%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:60%"></div></div>
+                        </div>
+                    </div>
+                    <div class="skill-pill">
+                        <span class="skill-icon">🛠️</span>
+                        <div class="skill-info">
+                            <div class="skill-top"><span>Git &amp; GitHub</span><span>80%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" style="--w:80%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">What I've Built</p>
+            <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+            <p class="section-sub">Real code, real impact</p>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+            <div class="projects-loading">
+                <div class="spin-ring"></div>
+                <p>Fetching from GitHub…</p>
+            </div>
+        </div>
+        <div class="projects-footer reveal">
+            <a href="https://github.com/ZaryaabKhaan" target="_blank" class="btn btn-outline">
+                <i class="fab fa-github"></i> See All on GitHub
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="section section-alt" id="certificates">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">My Credentials</p>
+            <h2 class="section-title">My <span class="gradient-text">Certificates</span></h2>
+            <p class="section-sub">Professional certifications and achievements</p>
+        </div>
+        <div class="certs-grid">
+            <div class="cert-card reveal" onclick="openCert('🤖','AI Fundamentals','Google AI','Issued: 2026','Completed comprehensive training in Artificial Intelligence fundamentals including machine learning, neural networks, and deep learning concepts.')">
+                <div class="cert-emoji">🤖</div>
+                <h4>AI Fundamentals</h4>
+                <p>Google AI</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+            <div class="cert-card reveal" onclick="openCert('🐍','Python Programming','Coursera','Issued: 2026','Mastered Python from basics to advanced including OOP, data structures, algorithms, and real-world applications.')">
+                <div class="cert-emoji">🐍</div>
+                <h4>Python Programming</h4>
+                <p>Coursera</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+            <div class="cert-card reveal" onclick="openCert('🌐','Web Development','FreeCodeCamp','Issued: 2026','Full-stack web development including HTML, CSS, JavaScript, React, Node.js, and database management.')">
+                <div class="cert-emoji">🌐</div>
+                <h4>Web Development</h4>
+                <p>FreeCodeCamp</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+            <div class="cert-card reveal" onclick="openCert('📊','Data Science','IBM','Issued: 2026','Data science fundamentals including data analysis, visualization, statistics, and machine learning with Python.')">
+                <div class="cert-emoji">📊</div>
+                <h4>Data Science</h4>
+                <p>IBM</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+            <div class="cert-card reveal" onclick="openCert('☁️','Cloud Computing','AWS','Issued: 2026','Cloud fundamentals including AWS services, EC2, S3, Lambda, and cloud architecture best practices.')">
+                <div class="cert-emoji">☁️</div>
+                <h4>Cloud Computing</h4>
+                <p>AWS</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+            <div class="cert-card reveal" onclick="openCert('🔐','Cybersecurity Basics','Cisco','Issued: 2026','Cybersecurity fundamentals including network security, cryptography, threat detection, and best practices.')">
+                <div class="cert-emoji">🔐</div>
+                <h4>Cybersecurity Basics</h4>
+                <p>Cisco</p>
+                <span class="cert-year">2026</span>
+                <span class="cert-view-btn"><i class="fas fa-eye"></i> View</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">Social Proof</p>
+            <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+            <p class="section-sub">Feedback from colleagues and mentors</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testi-card reveal">
+                <div class="testi-stars">★★★★★</div>
+                <p>"Zaryab is a dedicated developer with a great understanding of AI concepts. His work ethic is outstanding and he consistently delivers quality code."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">JD</div>
+                    <div><strong>John Doe</strong><span>Senior Developer</span></div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <div class="testi-stars">★★★★★</div>
+                <p>"Working with Zaryab was a pleasure. He has a natural talent for problem-solving and always brings creative solutions to the table."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">JS</div>
+                    <div><strong>Jane Smith</strong><span>Project Manager</span></div>
+                </div>
+            </div>
+            <div class="testi-card reveal">
+                <div class="testi-stars">★★★★★</div>
+                <p>"One of the most passionate developers I've met. Zaryab's dedication to learning and improving his skills is truly inspiring."</p>
+                <div class="testi-author">
+                    <div class="testi-avatar">AR</div>
+                    <div><strong>Ahmed Raza</strong><span>Tech Lead</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+    <div class="container">
+        <div class="section-header reveal">
+            <p class="section-tag">Let's Connect</p>
+            <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+            <p class="section-sub">I'm always open to new opportunities and collaborations</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-left reveal">
+                <h3>Let's Build Something Amazing</h3>
+                <p>Whether it's an AI project, a web application, freelance work, or just a chat about technology — my inbox is always open.</p>
+                <div class="contact-links">
+                    <a href="mailto:zk5683976@gmail.com" class="contact-link">
+                        <div class="cl-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="cl-text"><strong>Email</strong><span>zk5683976@gmail.com</span></div>
+                        <i class="fas fa-arrow-right cl-arrow"></i>
+                    </a>
+                    <a href="https://wa.me/923469629308" target="_blank" class="contact-link">
+                        <div class="cl-icon wa"><i class="fab fa-whatsapp"></i></div>
+                        <div class="cl-text"><strong>WhatsApp</strong><span>+92 346 9629308</span></div>
+                        <i class="fas fa-arrow-right cl-arrow"></i>
+                    </a>
+                    <a href="https://github.com/ZaryaabKhaan" target="_blank" class="contact-link">
+                        <div class="cl-icon gh"><i class="fab fa-github"></i></div>
+                        <div class="cl-text"><strong>GitHub</strong><span>github.com/ZaryaabKhaan</span></div>
+                        <i class="fas fa-arrow-right cl-arrow"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhammad-zaryab-khan-khattar/" target="_blank" class="contact-link">
+                        <div class="cl-icon li"><i class="fab fa-linkedin-in"></i></div>
+                        <div class="cl-text"><strong>LinkedIn</strong><span>muhammad-zaryab-khan-khattar</span></div>
+                        <i class="fas fa-arrow-right cl-arrow"></i>
+                    </a>
+                </div>
+            </div>
+            <form class="contact-form reveal-delay" id="contactForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fname">Your Name</label>
+                        <input type="text" id="fname" name="name" placeholder="Muhammad Ali" required/>
+                    </div>
+                    <div class="form-group">
+                        <label for="femail">Email Address</label>
+                        <input type="email" id="femail" name="email" placeholder="you@example.com" required/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fsubject">Subject</label>
+                    <input type="text" id="fsubject" name="subject" placeholder="Project Inquiry / Collaboration"/>
+                </div>
+                <div class="form-group">
+                    <label for="fmsg">Message</label>
+                    <textarea id="fmsg" name="message" placeholder="Tell me about your project…" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary form-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+                <p class="form-note" id="formNote"></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <a href="#home" class="logo">ZK<span class="accent">.</span></a>
+            <p class="footer-tagline">Building the future, one line of code at a time.</p>
+            <div class="footer-socials">
+                <a href="https://github.com/ZaryaabKhaan"   target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/muhammad-zaryab-khan-khattar/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/923469629308"         target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:zk5683976@gmail.com"         aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Muhammad Zaryab Khan &mdash; Built with <span class="heart">❤️</span> and lots of ☕</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
